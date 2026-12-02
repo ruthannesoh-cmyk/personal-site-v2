@@ -10,6 +10,9 @@ export async function getStaticPaths() {
 }
 
 const { entry } = Astro.props;
+if (entry.data.article) {
+  return Astro.redirect(new URL(entry.data.article, Astro.url.href.replace(/\/?$/, '/')).pathname);
+}
 const { Content } = await render(entry);
 ---
 <Article title={entry.data.title} summary={entry.data.summary} section="projects" metadata={entry.data.kind}>

@@ -1,7 +1,7 @@
 ---
 interface Entry {
   id: string;
-  data: { title: string; summary: string };
+  data: { title: string; summary: string; article?: string };
 }
 
 interface Props {
@@ -15,7 +15,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 <ul class="divide-y divide-rule border-y border-rule">
   {entries.map(({ id, data }) => (
     <li class="py-5 sm:py-6">
-      <a class="font-serif text-xl text-teal underline sm:text-2xl" href={`${base}/${section}/${id}/`}>{data.title}</a>
+      <a class="font-serif text-xl text-teal underline sm:text-2xl" href={`${base}/${section}/${id}/${data.article ?? ''}`}>{data.title}</a>
       <p class="mt-1 max-w-[65ch] font-serif text-muted">{data.summary}</p>
     </li>
   ))}

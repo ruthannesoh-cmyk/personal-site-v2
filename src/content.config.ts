@@ -11,6 +11,7 @@ export const collections = {
   projects: defineCollection({
     loader: glob({ base: './src/content/projects', pattern: '**/*.{md,mdx}' }),
     schema: summary.extend({
+      article: z.string().optional(),
       kind: z.string(),
       order: z.number().default(100),
       featured: z.boolean().default(false),
