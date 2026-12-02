@@ -4,7 +4,7 @@
   --color-paper: #faf9f5;
   --color-ink: #202d2c;
   --color-muted: #64716d;
-  --color-teal: #217e71;
+  --color-burgundy: #692c37;
   --color-rule: #dcded5;
   --font-serif: Georgia, "Times New Roman", "Noto Serif CJK SC", serif;
   --font-sans: system-ui, sans-serif;
@@ -13,14 +13,14 @@
 @layer base {
   body { @apply bg-paper font-sans text-base leading-relaxed text-ink; }
   a { @apply decoration-1 underline-offset-4; }
-  a:focus-visible { @apply outline-2 outline-offset-4 outline-teal; }
+  a:focus-visible { @apply outline-2 outline-offset-4 outline-burgundy; }
 }
 
 @layer components {
   .frame { @apply mx-auto w-full max-w-5xl px-6 sm:px-10; }
   .page-title { @apply font-serif text-[clamp(2.5rem,6vw,4.5rem)] leading-[1.04] tracking-[-0.045em]; }
   .page-section { @apply pt-12 sm:pt-16; }
-  .section-label { @apply font-sans text-xs font-semibold tracking-[0.14em] text-teal uppercase; }
+  .section-label { @apply font-sans text-xs font-semibold tracking-[0.14em] text-burgundy uppercase; }
   .prose { @apply max-w-[66ch] font-serif text-[1.0625rem] leading-[1.78]; }
   .prose :where(h2, h3) { @apply mt-12 mb-3 font-serif leading-tight; }
   .prose h2 { @apply text-3xl; }
@@ -30,7 +30,7 @@
   .prose ol { @apply list-decimal pl-6; }
   .prose figure img { @apply h-auto max-w-full; }
   .prose :where(figcaption, caption) { @apply font-sans text-sm text-muted; }
-  .prose a { @apply text-teal underline; }
+  .prose a { @apply text-burgundy underline; }
   .prose :where(pre, .table-scroll) { @apply overflow-x-auto; }
   .prose :where(th, td) { @apply border-b border-rule p-2 text-left; }
 }
