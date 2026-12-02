@@ -1,0 +1,17 @@
+---
+import { getCollection } from 'astro:content';
+import Site from '../../layouts/Site.astro';
+import EntryList from '../../components/EntryList.astro';
+
+const articles = (await getCollection('writing')).sort(
+  (a, b) => b.data.date.getTime() - a.data.date.getTime(),
+);
+---
+<Site title="Writing" description="Essays and perspectives by Ruthanne Soh.">
+  <section class="max-w-2xl pt-12 sm:pt-20">
+    <h1 class="page-title mb-8">Writing</h1>
+    {articles.length > 0
+      ? <EntryList section="writing" entries={articles} />
+      : <p class="text-muted">No essays published yet.</p>}
+  </section>
+</Site>

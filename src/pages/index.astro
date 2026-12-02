@@ -1,0 +1,17 @@
+---
+import { getCollection } from 'astro:content';
+import Site from '../layouts/Site.astro';
+import EntryList from '../components/EntryList.astro';
+
+const projects = (await getCollection('projects', ({ data }) => data.featured))
+  .sort((a, b) => a.data.order - b.data.order);
+---
+<Site>
+  <div class="pt-20 pb-24 sm:pt-32 sm:pb-36">
+    <h1 class="font-serif text-[clamp(3.8rem,10vw,7.75rem)] leading-[0.95] tracking-[-0.055em]">Ruthanne Soh</h1>
+  </div>
+  <section class="max-w-2xl" aria-labelledby="selected-work">
+    <h2 id="selected-work" class="mb-5 font-serif text-3xl tracking-tight">Selected work</h2>
+    <EntryList section="projects" entries={projects} />
+  </section>
+</Site>
