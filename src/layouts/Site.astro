@@ -26,13 +26,13 @@ const links = [
     <a class="sr-only focus:not-sr-only focus:absolute focus:bg-paper focus:p-3" href="#main">Skip to content</a>
     <header class="frame">
       <div class="flex flex-wrap items-baseline justify-between gap-x-8 gap-y-2 border-b border-rule py-5 sm:py-7">
-        <a class="font-medium hover:text-teal" href={`${base}/`}>Ruthanne Soh<span class="text-teal">.</span></a>
+        <a class="text-xl font-semibold tracking-tight hover:text-teal" href={`${base}/`}>Ruthanne Soh<span class="text-teal">.</span></a>
         <nav aria-label="Main navigation">
           <ul class="flex flex-wrap gap-x-5 sm:gap-x-8">
             {links.map(({ label, path }) => (
               <li>
                 <a
-                  class="inline-block py-2 text-muted hover:text-teal hover:underline aria-[current=page]:text-teal aria-[current=page]:underline"
+                  class="inline-block py-2 text-sm text-ink hover:text-teal hover:underline aria-[current=page]:text-teal aria-[current=page]:underline"
                   href={`${base}${path}`}
                   aria-current={Astro.url.pathname === `${base}${path}` ? 'page' : undefined}
                 >{label}</a>

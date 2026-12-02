@@ -6,7 +6,7 @@ import EntryList from '../../components/EntryList.astro';
 const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
 ---
 <Site title="Projects" description="AI research, experiments, and prototypes by Ruthanne Soh.">
-  <section class="max-w-2xl pt-12 sm:pt-20">
+  <section class="max-w-2xl page-section">
     <h1 class="page-title mb-8">Projects</h1>
     <EntryList section="projects" entries={projects} />
   </section>
