@@ -10,7 +10,7 @@ const writing = (await getCollection('writing'))
   .sort((a, b) => b.data.date.getTime() - a.data.date.getTime()).slice(0, 1);
 const work = [
   ...writing.map(({ id, data }) => ({ kind: 'Essay', href: `${base}/writing/${id}/`, data })),
-  ...projects.map(({ id, data }) => ({ kind: 'Research', href: `${base}/projects/${id}/${data.article ?? ''}`, data })),
+  ...projects.map(({ id, data }) => ({ kind: 'Project', href: `${base}/projects/${id}/${data.article ?? ''}`, data })),
 ];
 ---
 <Site>
