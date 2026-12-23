@@ -1,0 +1,56 @@
+---
+const cases = [
+  { title: 'Logarithmic', label: 'The gap narrows', note: 'Late adopters get closer in capability even if they stay two years behind.', f: Math.log1p },
+  { title: 'Linear', label: 'The gap stays constant', note: 'Each year brings the same gains, so late adopters keep pace without catching up.', f: (t: number) => t },
+  { title: 'Exponential', label: 'The gap widens', note: 'If capabilities double yearly, late adopters have a quarter of what’s possible. The absolute gap keeps growing.', f: (t: number) => 2 ** t },
+];
+---
+<figure id="gap">
+  <h2>The size of the capability gap depends on the shape of the frontier curve</h2>
+  <div class="key"><span>At the frontier</span><span>In productive use</span></div>
+  <div class="plots">
+    {cases.map(({title, label, note, f}) => {
+      const y = (t: number) => +(126 - 116 * f(t) / f(8)).toFixed(2);
+      const line = (lag: number) => Array.from({length:217}, (_, i) => `${10+i},${y(2+i/36-lag)}`);
+      return <div class="plot">
+        <b>{title}</b>
+        <svg aria-hidden="true" viewBox="0 0 236 140">
+          <path d="M10 6V126H230 M10 68H230 M10 10H230" stroke="#dcded5" fill="none"/>
+          <polygon points={[...line(0),...line(2).reverse()].join(' ')} fill="#e9bb77" opacity=".24"/>
+          <polyline points={line(0).join(' ')} stroke="#145952" fill="none" stroke-width="2.6"/>
+          <polyline points={line(2).join(' ')} stroke="#933d42" fill="none" stroke-width="2.6" stroke-dasharray="6 4"/>
+          <g transform="translate(190 0)">
+            <line y1={y(7)} y2={y(5)} stroke="#ae701d" stroke-width="3"/>
+            <circle cy={y(7)} r="4" fill="#145952"/>
+            <circle cy={y(5)} r="4" fill="#933d42"/>
+          </g>
+        </svg>
+        <em>{label}</em>
+        <small>{note}</small>
+      </div>
+    })}
+  </div>
+  <label class="slider">Year 2<input type="range" min="2" max="8" step="1" value="7" aria-label="Year to compare"/><output>Year 7</output></label>
+  <figcaption>Move the slider to compare capabilities at the same point in time. Each example uses its own scale.</figcaption>
+</figure>
+<script is:inline>
+{
+  const control = document.querySelector('#gap input');
+  function update(){
+    const t = Number(control.value);
+    document.querySelector('#gap output').textContent = 'Year ' + t;
+    document.querySelectorAll('#gap svg').forEach(svg => {
+      const x = 36 * (t - 2);
+      const g = svg.querySelector('g');
+      g.setAttribute('transform', 'translate(' + (10+x) + ' 0)');
+      svg.querySelectorAll('polyline').forEach((curve, i) => {
+        const y = curve.points.getItem(x).y;
+        g.querySelector('line').setAttribute('y' + (i+1), y);
+        g.querySelectorAll('circle')[i].setAttribute('cy', y);
+      });
+    });
+  }
+  control.addEventListener('input', update);
+  update();
+}
+</script>

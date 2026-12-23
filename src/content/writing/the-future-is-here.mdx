@@ -1,0 +1,92 @@
+---
+title: "The Future Is Here?"
+summary: Some reflections on the pace of AI progress
+date: 2026-12-24
+---
+
+import Gap from '../../components/Gap.astro';
+import TaskLength from '../../components/TaskLength.astro';
+import Break from '../../components/Break.astro';
+import '../../styles/two-shores.css';
+
+<header>
+<h1>The Future Is Here?</h1>
+<p>Some reflections on the pace of AI progress</p>
+<div class="byline">Ruthanne Soh · 24 December 2026</div>
+</header>
+
+<img src="/writing/two-shores.webp" width="2172" height="724" alt="A ferry crosses an imagined bay between the Golden Gate Bridge and Singapore’s Marina Bay." />
+
+<p>Returning to Singapore after two months in the Bay Area felt disorienting.</p>
+
+<p>In the Bay, there’s a palpable sense of urgency, anxiety and excitement about AI improving itself. For many of the people I met, the question was when.</p>
+
+<p>In October, Anthropic co-founder Jack Clark wrote that <a href="https://importai.substack.com/p/import-ai-476-creativity-and-rsi">he now favored 2027 over 2028</a> for full recursive self-improvement to become possible.</p>
+
+<p>I share much of that excitement. In May, an OpenAI model <a href="https://openai.com/index/model-disproves-discrete-geometry-conjecture/">disproved a conjecture</a> Paul Erdős made eighty years ago about distances between points on a plane. It’s one of <a href="https://phys.org/news/2026-11-ai-host-big-math-problems.html">a string of long-standing math problems</a> AI systems have helped crack this year.</p>
+
+<p>Suppose a lab developed an AI researcher as good as its best scientist. With enough computing power, it could put a hundred copies to work. A breakthrough by one could make all hundred better researchers and shorten the time to the next breakthrough.</p>
+
+<p>Singapore ranks <a href="https://www.anthropic.com/news/singapore-office-opening">second among 121 countries</a> in Claude usage relative to population. Yet back home I heard considerably less about recursive self-improvement, let alone a technological singularity.</p>
+
+<p>Investor <a href="https://x.com/eladgil/status/2133665154470683001">Elad Gil</a> puts the labs six months ahead of the rest of the Bay’s AI scene, the Bay another six months ahead of the rest of tech, and tech at least a year ahead of everyone else. At the rate AI is improving, six months can feel like a lifetime.</p>
+
+<p>I wondered where I’d fall on that scale. Ask me how much AI has changed the way I work, and I’d have a lot to say. Ask me how much it would change the organizations I’ve worked with, and I’d be far more tentative.</p>
+
+<Break />
+
+<p>I recently started helping a social services organization figure out how to use AI. I’d gone in with all sorts of ideas for agents and cron jobs, but spent much of my first day helping the team set up a shared calendar. Rosters were arranged over text or on paper. Some dates were written down, and others lived in someone’s head.</p>
+
+<p>I doubt I’d have gotten much further that day with a model ten times as intelligent. The bottleneck was structure and context.</p>
+
+<p>That experience reminded me of an argument I’d heard from a policymaker in the Bay. However quickly AI progressed, he said, its impact would ultimately be constrained by the pace of diffusion. This, he felt, would give governments time to respond.</p>
+
+<p>History is largely on his side. The productivity gains from electrification showed up in American manufacturing roughly four decades after the first electric power stations opened. As economist <a href="https://gwern.net/doc/economics/automation/1990-david.pdf#page=3">Paul David observed in 1990</a>, redesigning factories to take full advantage of electricity took far longer than swapping a steam engine for an electric motor.</p>
+
+<p>Two things about AI complicate this analogy.</p>
+
+<p>First, AI could accelerate its own development by automating much of the research behind its successor.</p>
+
+<p>Suppose I’m consistently two years behind the frontier in what I can put to productive use. If progress is logarithmic, the gap narrows. If it’s linear, the gap stays constant. If capabilities double every year, I’ll always have a quarter of what’s available at the frontier, even as the absolute gap grows exponentially.</p>
+
+<Gap />
+
+<p>Lately, AI progress looks a lot like an exponential curve. The research nonprofit METR estimates that the length of technical tasks AI can complete, measured by how long they’d take a person, is <a href="https://metr.org/blog/2026-11-20-q4-2026-capability-update/">doubling roughly every 3.6 months</a>. If that holds, moving first matters a lot. Those with a head start will build a sizeable lead, even if everyone else is improving just as quickly.</p>
+
+<TaskLength />
+
+<p>What a widening gap means for productivity is harder to say. I can see the advantage of running four times as many experiments in an AI lab, especially if some of them produce better AI. I struggle to imagine what it means to be four times as good at putting together a roster.</p>
+
+<p>Second, AI could accelerate its own diffusion.</p>
+
+<p>An electric motor couldn’t redesign the factory around itself. AI can already do some of the equivalent work. Amazon estimates that using AI to upgrade tens of thousands of Java applications <a href="https://aws.amazon.com/blogs/devops/amazon-q-developer-just-reached-a-260-million-dollar-milestone/">saved it over 4,500 developer-years of work</a>. By May 2026, Claude was writing <a href="https://www.anthropic.com/institute/recursive-self-improvement">more than 80% of the code</a> merged into Anthropic’s codebase.</p>
+
+<p>Amazon and Anthropic were already well placed to take advantage of AI. What excites me is that someone with no formal training can now spend an afternoon building a prototype app that is by design customized to their precise needs.</p>
+
+<p>Who stands to gain more from an army of coding agents? A company with thousands of engineers, or an organization that’s never been able to afford one?</p>
+
+<p>Amazon would presumably have done the upgrades anyway. How much developer effort would I have saved the social services organization by building a rostering application it would never have commissioned?</p>
+
+<p>By that measure, possibly none.</p>
+
+<p>I wonder how differently we would assess the economic value of AI if we could account for all the things that have become worth doing simply because they’re now so much cheaper to do.</p>
+
+<Break />
+
+<p>As <a href="https://borischerny.com/ai/2026/12/21/software-singularity.html">Boris Cherny</a>, the creator of Claude Code, points out, earlier advances in programming languages made programmers more productive and expanded the range of problems worth solving with software. Demand for programmers grew, too.</p>
+
+<p>For someone graduating with a computer science degree next year, a great deal hinges on whether history repeats itself. A firm whose senior engineers can now do much of the work they used to assign to juniors could take on more projects, hire fewer graduates, or both.</p>
+
+<p>What happens to the graduates it does hire? How much of a senior engineer’s ability to spot mistakes in someone else’s code comes from years of making and correcting similar mistakes of their own? In deciding which parts of a junior engineer’s job to automate, we’re also deciding how we train engineers, whether intentional or not.</p>
+
+<Break />
+
+<p>The case for slow diffusion rests largely on the fact that institutions are slow to change. Having spent several years in government, I have some sympathy for this view. It’s also why I take so little comfort in it.</p>
+
+<p class="thought">We might be very close to automating significant parts of AI research and much further from transforming ordinary workplaces. We might be much closer than we realize to experiencing changes in labor markets, and yet several years away from developing the institutional capacity to manage those changes.</p>
+
+<p>All these could be true simultaneously. How quickly each moves relative to the others will determine how large AI’s impact is, and who feels it.</p>
+
+<p>Since coming home, I’ve been thinking about how to get the conversations in the Bay and back home to overlap more. People working at the frontier would benefit from understanding what holds back adoption on the ground. At the same time, those deciding how to use AI today should understand how quickly the assumptions behind their decisions could change.</p>
+
+<p>Most of us can’t control the pace of progress at the frontier. How prepared we are for it, and how widely its benefits are shared, are still ours to shape.</p>

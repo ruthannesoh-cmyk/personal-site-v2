@@ -1,0 +1,54 @@
+---
+// Data: METR, Figure 10, 20 November 2026 (CC BY). 50% time horizon in minutes, TH1.1 and TH2 combined.
+const url = 'https://metr.org/blog/2026-11-20-q4-2026-capability-update/';
+const models: [string, string, number, string?][] = [
+  ['GPT-4o', '2024-05-13', 7.11244, '7 minutes'],
+  ['o1', '2024-12-05', 35.2501, '35 minutes'],
+  ['GPT-5', '2025-08-07', 180.559, '3 hours'],
+  ['Claude Opus 4.5', '2025-11-24', 275.373],
+  ['Claude Opus 4.6', '2026-02-05', 384.048],
+  ['GPT-5.4', '2026-03-05', 356.668],
+  ['Claude Opus 4.7', '2026-04-16', 502.97],
+  ['GPT-5.5', '2026-04-23', 664.343],
+  ['Claude Opus 4.8', '2026-05-28', 710.613],
+  ['Claude Fable 5', '2026-06-09', 934.74, '16 hours'],
+  ['GPT-5.6 Sol', '2026-07-09', 716.592],
+  ['Claude Opus 5', '2026-07-24', 1194.81],
+  ['Claude Fable 5.1', '2026-09-01', 1812.89, '30 hours'],
+  ['GPT-6 Astra', '2026-09-03', 2416.33, '40 hours'],
+  ['Claude Opus 5.5', '2026-09-22', 2337.38],
+];
+const trend = { from: '2024-05-13', to: '2026-09-03', a: 8.08965, b: 1643.2 };
+const day = (d: string) => Date.parse(d) / 864e5;
+const [x0, x1] = [day('2024-03-01'), day('2026-11-15')];
+const W = 700, H = 320, max = 45;
+const x = (d: number) => +((d - x0) / (x1 - x0) * W).toFixed(1);
+const y = (min: number) => +(H - min / 60 / max * H).toFixed(1);
+const [t0, t1] = [day(trend.from), day(trend.to)];
+const line = Array.from({ length: 101 }, (_, i) => {
+  const f = i / 100;
+  return `${x(t0 + f * (t1 - t0))},${y(trend.a * (trend.b / trend.a) ** f)}`;
+}).join(' ');
+const pc = (v: number, of: number) => `${(v / of * 100).toFixed(2)}%`;
+---
+<figure id="tasks">
+  <h2>AI is completing longer and longer tasks</h2>
+  <p class="axis">Hours the task would take a person</p>
+  <div class="plotarea" role="img" aria-label="METR’s estimates of the length of tasks AI models complete about half the time, by release date: GPT-4o, 7 minutes, May 2024; o1, 35 minutes, December 2024; GPT-5, 3 hours, August 2025; Claude Fable 5, 16 hours, June 2026; GPT-6 Astra, 40 hours, September 2026.">
+    <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none" aria-hidden="true">
+      {[0, 10, 20, 30, 40].map((h) => <path d={`M0 ${y(h * 60)}H${W}`} stroke={h ? '#dcded5' : '#9aa39c'} vector-effect="non-scaling-stroke"/>)}
+      <polyline points={line} fill="none" stroke="#933d42" stroke-width="2.4" stroke-dasharray="6 4" vector-effect="non-scaling-stroke"/>
+    </svg>
+    {[10, 20, 30, 40].map((h) => <span class="tick" style={`top:${pc(y(h * 60), H)}`}>{h}</span>)}
+    {['2025', '2026'].map((yr) => <span class="year" style={`left:${pc(x(day(yr + '-01-01')), W)}`}>{yr}</span>)}
+    {models.map(([name, date, min, label]) => (
+      <span class="dot" style={`left:${pc(x(day(date)), W)};top:${pc(y(min), H)}`}>
+        {label && <span class:list={['tag', { low: min < 300, up: name === 'Claude Fable 5' }]}><b>{name}</b>{label}</span>}
+      </span>
+    ))}
+  </div>
+  <figcaption>
+    Each dot is a model, placed by release date. Lengths are for tasks it completes about half the time, and estimates for the newest models are very uncertain. The dashed line is METR’s trend.<br/>
+    Source: <a href={url}>METR, November 2026</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY</a>). Redrawn on a linear scale.
+  </figcaption>
+</figure>
