@@ -1,24 +1,31 @@
 ---
 import { getCollection } from 'astro:content';
 import Site from '../layouts/Site.astro';
-import EntryList from '../components/EntryList.astro';
+import Piece from '../components/Piece.astro';
 
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const projects = (await getCollection('projects', ({ data }) => data.featured))
   .sort((a, b) => a.data.order - b.data.order);
+const writing = (await getCollection('writing'))
+  .sort((a, b) => b.data.date.getTime() - a.data.date.getTime()).slice(0, 1);
 ---
 <Site>
-  <section class="page-section grid gap-6 pb-12 sm:pb-16 md:grid-cols-[1.25fr_1fr] md:items-center md:gap-12">
-    <h1 class="page-title">
-      Making sense.
-      <em class="block text-burgundy">Making things happen.</em>
-    </h1>
-    <div class="max-w-[40ch]">
-      <p class="font-serif text-lg leading-relaxed sm:text-xl">I’m Ruthanne. I untangle complex problems, find the decisions that matter, and turn them into action.</p>
-      <a class="mt-4 inline-block text-sm text-burgundy underline" href={import.meta.env.BASE_URL.replace(/\/$/, '') + '/about/'}>A little about me <span aria-hidden="true">→</span></a>
+  <section class="page-section">
+    <h1 class="display">Curiosity at work</h1>
+    <div class="intro">
+      <p>I’m Ruthanne. I love understanding what makes things tick, how they connect, and what we can do with that understanding.</p>
+      <a href={`${base}/about/`}>More about me <span aria-hidden="true">→</span></a>
     </div>
   </section>
-  <section class="max-w-2xl" aria-labelledby="selected-work">
-    <h2 id="selected-work" class="section-label mb-4">Selected work</h2>
-    <EntryList section="projects" entries={projects} />
+  <section class="work" aria-label="Selected work">
+    {writing.map((entry) => <Piece entry={entry} section="writing" />)}
+    {projects.map((entry) => <Piece entry={entry} section="projects" />)}
   </section>
 </Site>
+<style>
+  .intro { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 14px 40px; margin-top: clamp(22px, 3.5vw, 40px); }
+  .intro p { max-width: 46ch; font: clamp(1.1rem, 2vw, 1.3rem)/1.6 Georgia, serif; }
+  .intro a { color: #692c37; text-decoration: underline; font-size: .9rem; }
+  .work { display: grid; grid-template-columns: 1fr 1fr; gap: 36px; margin-top: clamp(48px, 7vw, 76px); }
+  @media (max-width: 640px) { .work { grid-template-columns: 1fr; } }
+</style>

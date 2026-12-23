@@ -2,6 +2,7 @@
 import { getCollection, render } from 'astro:content';
 import Site from '../../layouts/Site.astro';
 import Article from '../../layouts/Article.astro';
+import { monthYear } from '../../monthYear';
 
 export async function getStaticPaths() {
   return (await getCollection('writing')).map((entry) => ({
@@ -12,7 +13,7 @@ export async function getStaticPaths() {
 
 const { entry } = Astro.props;
 const { Content } = await render(entry);
-const date = new Intl.DateTimeFormat('en-SG', { dateStyle: 'long', timeZone: 'UTC' }).format(entry.data.date);
+const date = monthYear(entry.data.date);
 ---
 {entry.id === 'the-future-is-here' ? (
   <Site title={entry.data.title} description={entry.data.summary}>

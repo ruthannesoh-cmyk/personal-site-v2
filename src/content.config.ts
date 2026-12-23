@@ -13,6 +13,7 @@ export const collections = {
     schema: summary.extend({
       article: z.string().optional(),
       kind: z.string(),
+      date: z.coerce.date().optional(),
       order: z.number().default(100),
       featured: z.boolean().default(false),
     }),

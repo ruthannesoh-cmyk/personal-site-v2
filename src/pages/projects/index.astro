@@ -1,13 +1,22 @@
 ---
 import { getCollection } from 'astro:content';
 import Site from '../../layouts/Site.astro';
-import EntryList from '../../components/EntryList.astro';
+import WorkList from '../../components/WorkList.astro';
 
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
 ---
 <Site title="Projects" description="AI research, experiments, and prototypes by Ruthanne Soh.">
-  <section class="max-w-2xl page-section">
-    <h1 class="page-title mb-8">Projects</h1>
-    <EntryList section="projects" entries={projects} />
+  <section class="page-section">
+    <div class="top">
+      <h1 class="display">Projects</h1>
+      <img src={`${base}/art/tinker.svg`} width="640" height="425" alt="" />
+    </div>
+    <WorkList entries={projects} section="projects" />
   </section>
 </Site>
+<style>
+  .top { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 24px; margin-bottom: 40px; }
+  .top img { width: 100%; height: auto; }
+  @media (max-width: 760px) { .top { grid-template-columns: 1fr; margin-bottom: 36px; } }
+</style>

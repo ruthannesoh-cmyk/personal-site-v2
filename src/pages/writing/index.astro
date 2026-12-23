@@ -1,17 +1,23 @@
 ---
 import { getCollection } from 'astro:content';
 import Site from '../../layouts/Site.astro';
-import EntryList from '../../components/EntryList.astro';
+import Typewriter from '../../components/Typewriter.astro';
+import WorkList from '../../components/WorkList.astro';
 
 const articles = (await getCollection('writing')).sort(
   (a, b) => b.data.date.getTime() - a.data.date.getTime(),
 );
 ---
 <Site title="Writing" description="Essays and perspectives by Ruthanne Soh.">
-  <section class="max-w-2xl page-section">
-    <h1 class="page-title mb-8">Writing</h1>
-    {articles.length > 0
-      ? <EntryList section="writing" entries={articles} />
-      : <p class="text-muted">No essays published yet.</p>}
+  <section class="page-section">
+    <div class="top">
+      <h1 class="display">Writing</h1>
+      <Typewriter />
+    </div>
+    <WorkList entries={articles} section="writing" />
   </section>
 </Site>
+<style>
+  .top { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 24px; margin-bottom: 40px; }
+  @media (max-width: 760px) { .top { grid-template-columns: 1fr; margin-bottom: 36px; } }
+</style>

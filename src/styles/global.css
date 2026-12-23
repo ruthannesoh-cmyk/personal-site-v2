@@ -19,6 +19,10 @@
 @layer components {
   .frame { @apply mx-auto w-full max-w-5xl px-6 sm:px-10; }
   .page-title { @apply font-serif text-[clamp(2.5rem,6vw,4.5rem)] leading-[1.04] tracking-[-0.045em]; }
+  .display {
+  font: 600 clamp(2.5rem, 11.4vw, 7.6rem)/1 var(--font-display);
+  letter-spacing: -.03em;
+}
   .page-section { @apply pt-12 sm:pt-16; }
   .section-label { @apply font-sans text-xs font-semibold tracking-[0.14em] text-burgundy uppercase; }
   .prose { @apply max-w-[66ch] font-serif text-[1.0625rem] leading-[1.78]; }
@@ -34,3 +38,12 @@
   .prose :where(pre, .table-scroll) { @apply overflow-x-auto; }
   .prose :where(th, td) { @apply border-b border-rule p-2 text-left; }
 }
+
+@font-face {
+  font-family: 'Josefin Sans';
+  src: url('/fonts/josefin-sans.woff2') format('woff2');
+  font-weight: 600;
+  font-display: swap;
+}
+
+:root { --font-display: 'Josefin Sans', system-ui, sans-serif; }
