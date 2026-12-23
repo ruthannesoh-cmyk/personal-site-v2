@@ -1,31 +1,50 @@
 ---
 import { getCollection } from 'astro:content';
 import Site from '../layouts/Site.astro';
-import Piece from '../components/Piece.astro';
+import { monthYear } from '../monthYear';
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const projects = (await getCollection('projects', ({ data }) => data.featured))
   .sort((a, b) => a.data.order - b.data.order);
 const writing = (await getCollection('writing'))
   .sort((a, b) => b.data.date.getTime() - a.data.date.getTime()).slice(0, 1);
+const work = [
+  ...writing.map(({ id, data }) => ({ kind: 'Essay', href: `${base}/writing/${id}/`, data })),
+  ...projects.map(({ id, data }) => ({ kind: 'Research', href: `${base}/projects/${id}/${data.article ?? ''}`, data })),
+];
 ---
 <Site>
-  <section class="page-section">
+  <section class="lead">
+    <img class="bay" src={`${base}/writing/two-shores.webp`} width="2172" height="724" alt="A ferry crosses an imagined bay between the Golden Gate Bridge and Singapore’s Marina Bay." />
     <h1 class="display">Curiosity at work</h1>
     <div class="intro">
       <p>I’m Ruthanne. I love understanding what makes things tick, how they connect, and what we can do with that understanding.</p>
-      <a href={`${base}/about/`}>More about me <span aria-hidden="true">→</span></a>
+      <a href={`${base}/about/`}>More about me</a>
     </div>
   </section>
   <section class="work" aria-label="Selected work">
-    {writing.map((entry) => <Piece entry={entry} section="writing" />)}
-    {projects.map((entry) => <Piece entry={entry} section="projects" />)}
+    {work.map(({ kind, href, data }) => (
+      <a href={href}>
+        <span class="meta"><span class="kind">{kind}</span>{data.date && <time>{monthYear(data.date)}</time>}</span>
+        <b>{data.title}</b>
+        <em>{data.summary}</em>
+      </a>
+    ))}
   </section>
 </Site>
 <style>
-  .intro { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 14px 40px; margin-top: clamp(22px, 3.5vw, 40px); }
-  .intro p { max-width: 46ch; font: clamp(1.1rem, 2vw, 1.3rem)/1.6 Georgia, serif; }
-  .intro a { color: #692c37; text-decoration: underline; font-size: .9rem; }
-  .work { display: grid; grid-template-columns: 1fr 1fr; gap: 36px; margin-top: clamp(48px, 7vw, 76px); }
+  h1 { color: #692c37; }
+  .lead { padding-top: clamp(8px, 1.5vw, 20px); }
+  .bay { width: 100%; height: auto; margin-bottom: clamp(16px, 2vw, 24px); mask-image: linear-gradient(transparent, #000 18% 90%, transparent), linear-gradient(90deg, transparent, #000 3% 97%, transparent); mask-composite: intersect; }
+  .intro { margin-top: clamp(16px, 2vw, 24px); }
+  .intro p { max-width: 34em; font: 1.125rem/1.65 Georgia, serif; }
+  .intro a { display: inline-block; margin-top: 14px; padding-bottom: 2px; border-bottom: 1px solid; color: #692c37; font-size: .9rem; }
+  .work { display: grid; grid-template-columns: 1fr 1fr; gap: 0 56px; margin-top: clamp(36px, 4.5vw, 56px); }
+  .work a { padding: 22px 0; border-top: 1px solid #dcded5; }
+  .meta { display: flex; align-items: baseline; gap: 12px; font-size: .85rem; color: #64716d; }
+  .kind { font-size: .75rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: #692c37; }
+  .work b { display: block; margin: 6px 0 4px; font-weight: 400; font-size: 1.45rem; line-height: 1.25; letter-spacing: -.02em; }
+  .work a:hover b { color: #692c37; text-decoration: underline; text-decoration-thickness: 1px; }
+  .work em { font-size: 1rem; color: #64716d; }
   @media (max-width: 640px) { .work { grid-template-columns: 1fr; } }
 </style>

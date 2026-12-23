@@ -7,7 +7,7 @@
   --color-burgundy: #692c37;
   --color-rule: #dcded5;
   --font-serif: Georgia, "Times New Roman", "Noto Serif CJK SC", serif;
-  --font-sans: system-ui, sans-serif;
+  --font-sans: Georgia, "Times New Roman", "Noto Serif CJK SC", serif;
 }
 
 @layer base {
@@ -18,17 +18,14 @@
 
 @layer components {
   .frame { @apply mx-auto w-full max-w-5xl px-6 sm:px-10; }
-  .page-title { @apply font-serif text-[clamp(2.5rem,6vw,4.5rem)] leading-[1.04] tracking-[-0.045em]; }
-  .display {
-  font: 600 clamp(2.5rem, 11.4vw, 7.6rem)/1 var(--font-display);
-  letter-spacing: -.03em;
-}
+  .page-title { @apply font-serif text-[clamp(2.4rem,3.8vw,2.9rem)] leading-[1.1] tracking-[-0.03em]; }
+  .display { @apply font-serif text-[clamp(2.6rem,4.2vw,3.25rem)] leading-[1.05] tracking-[-0.03em]; }
   .page-section { @apply pt-12 sm:pt-16; }
   .section-label { @apply font-sans text-xs font-semibold tracking-[0.14em] text-burgundy uppercase; }
-  .prose { @apply max-w-[66ch] font-serif text-[1.0625rem] leading-[1.78]; }
+  .prose { @apply max-w-[66ch] font-serif text-[1.0625rem] leading-[1.75] sm:text-base; }
   .prose :where(h2, h3) { @apply mt-12 mb-3 font-serif leading-tight; }
-  .prose h2 { @apply text-3xl; }
-  .prose h3 { @apply text-2xl; }
+  .prose h2 { @apply text-2xl; }
+  .prose h3 { @apply text-xl; }
   .prose :where(p, ul, ol, blockquote, figure, table, pre) { @apply my-5; }
   .prose ul { @apply list-disc pl-6; }
   .prose ol { @apply list-decimal pl-6; }
@@ -38,12 +35,3 @@
   .prose :where(pre, .table-scroll) { @apply overflow-x-auto; }
   .prose :where(th, td) { @apply border-b border-rule p-2 text-left; }
 }
-
-@font-face {
-  font-family: 'Josefin Sans';
-  src: url('/fonts/josefin-sans.woff2') format('woff2');
-  font-weight: 600;
-  font-display: swap;
-}
-
-:root { --font-display: 'Josefin Sans', system-ui, sans-serif; }
